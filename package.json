@@ -1,0 +1,21 @@
+{
+  "name": "seekerscan",
+  "scripts": {
+    "build": "./gradlew build",
+    "ci": "npm run build",
+    "test": "./gradlew test"
+  },
+  "description": "SeekerScan: native Android Solana token safety scanner, CoinGecko price alerts and Mobile Wallet Adapter attestations.",
+  "displayName": "Kotlin Compose Minimal example",
+  "keywords": [
+    "android",
+    "jetpack-compose",
+    "kotlin",
+    "mobile-wallet-adapter",
+    "seeker-connect",
+    "solana"
+  ],
+  "private": true,
+  "usecase": "Mobile",
+  "version": "1.0.0"
+}
