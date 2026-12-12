@@ -62,8 +62,13 @@ def approve(rounds=8):
     """Tap through wallet chooser / Fake Wallet approval screens."""
     words = ["Authorize", "AUTHORIZE", "Approve", "APPROVE", "Sign", "SIGN", "Fake Wallet", "fakewallet",
              "Continue", "Allow", "OK", "Confirm", "Accept"]
-    for _ in range(rounds):
+    import os, shutil
+    for i in range(rounds):
         r = dump()
+        try:
+            subprocess.run(["adb", "pull", "/sdcard/ui.xml", f"out/approve-{int(time.time())}-{i}.xml"], capture_output=True)
+        except Exception:
+            pass
         if r is None:
             time.sleep(2); continue
         pkg = next((n.get("package") for n in r.iter("node") if n.get("package")), "")

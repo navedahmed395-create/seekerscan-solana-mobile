@@ -51,7 +51,7 @@ dumpui radar-scan
 $UI tap Alerts
 sleep 3
 $UI tapc "Above"
-sleep 1; adb shell input text "0.000001"; adb shell input keyevent 111; sleep 1
+sleep 1; adb shell input text "0.000001"; adb shell input keyevent 4; sleep 2
 $UI tap "Save alert"
 sleep 2
 $UI tapc "Test alert now"
@@ -66,7 +66,7 @@ adb shell cmd statusbar collapse; sleep 2
 $UI tap Wallet
 sleep 3
 dumpui wallet-before
-$UI tapc "onnect"
+$UI tapc "Connect with Seeker"
 sleep 4
 dumpui connect-1
 $UI approve
