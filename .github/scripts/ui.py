@@ -73,12 +73,17 @@ def approve(rounds=8):
             time.sleep(2); continue
         pkg = next((n.get("package") for n in r.iter("node") if n.get("package")), "")
         hit = None
-        for w in words:
-            for n in r.iter("node"):
-                v = (n.get("text") or n.get("content-desc") or "").strip()
-                if v and (v == w or (len(w) > 4 and v.lower().startswith(w.lower()))) and "decline" not in v.lower():
-                    hit = n; break
-            if hit is not None: break
+        good = {"AUTHORIZE", "SIGN", "APPROVE", "OK", "CONTINUE", "ALLOW", "CONFIRM", "ACCEPT", "SEND", "SIGN PAYLOADS", "SIGN MESSAGES"}
+        for n in r.iter("node"):
+            if n.get("clickable") != "true":
+                continue
+            v = (n.get("text") or n.get("content-desc") or "").strip()
+            rid = (n.get("resource-id") or "").lower()
+            bad = any(b in (v.lower() + rid) for b in ("decline", "simulate", "x3", "reject", "cancel"))
+            if bad:
+                continue
+            if v.upper() in good or rid.endswith("btn_authorize") or rid.endswith("btn_sign") or "btn_sign" in rid or "approve" in rid:
+                hit = n; break
         if hit is None:
             if pkg == "com.seekerscan":
                 print("back in seekerscan", flush=True); return True
