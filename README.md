@@ -6,6 +6,16 @@ Built for the **CoinGecko Long Tail: Seeker Mobile Apps with CoinGecko Data** bo
 
 **Download the APK:** [Releases → v1.0.0 → seekerscan.apk](https://github.com/navedahmed395-create/seekerscan-solana-mobile/releases/latest)
 
+## Screenshots
+
+These were taken on a real Android 13 emulator (Pixel 6, API 33) with live CoinGecko data and Solana Mobile Fake Wallet.
+
+| Scan | Radar | Alerts + notification | Wallet (MWA connect + signed attestation) |
+|---|---|---|---|
+| <img src="screenshots/scan.png" width="200"> | <img src="screenshots/radar.png" width="200"> | <img src="screenshots/alerts.png" width="200"> | <img src="screenshots/wallet.png" width="200"> |
+
+A demo video is recorded automatically on GitHub Actions: \`.github/workflows/emulator-demo.yml\` boots the emulator, installs SeekerScan and Fake Wallet, and drives the full flow (scan, radar, alert notification, MWA connect and sign).
+
 ## Features
 
 | Tab | What it does |
